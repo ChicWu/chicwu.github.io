@@ -2861,3 +2861,72 @@ body {
 .main-inner {
   width: 900px;
 }
+
+/* NetEase Cloud Music: show a light facade first, embed the player only on demand. */
+#player1.music-player-facade {
+  width: 100%;
+  max-width: 298px;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  line-height: normal;
+}
+#player1 .music-player-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #555;
+  font-family: 'Roboto Slab', "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+#player1 .music-player-button:hover,
+#player1 .music-player-button:focus-visible {
+  background: #f3f3f3;
+  color: #c20c0c;
+  outline: none;
+}
+#player1 .music-player-button:focus-visible {
+  box-shadow: inset 0 0 0 2px #c20c0c;
+}
+#player1 .music-player-button .fa {
+  color: #c20c0c;
+  font-size: 18px;
+}
+#player1 .music-player-button .music-player-label {
+  color: #555;
+  transition: color 0.2s ease;
+}
+#player1 .music-player-button:hover .music-player-label,
+#player1 .music-player-button:focus-visible .music-player-label {
+  color: #c20c0c;
+}
+#player1[data-player-state="loading"] .music-player-button {
+  opacity: 0.65;
+  cursor: progress;
+}
+#player1[data-player-state="loaded"] .music-player-button {
+  display: none;
+}
+#player1 .music-player-frame {
+  display: none;
+  width: 100%;
+  height: 52px;
+  border: 0;
+}
+#player1[data-player-state="loaded"] .music-player-frame {
+  display: block;
+}
