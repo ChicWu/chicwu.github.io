@@ -2921,12 +2921,13 @@ body {
 #player1[data-player-state="loaded"] .music-player-button {
   display: none;
 }
-#player1 .music-player-frame {
+#player1 .music-player-audio {
   display: none;
   width: 100%;
-  height: 52px;
+  height: 54px;
   border: 0;
+  background: transparent;
 }
-#player1[data-player-state="loaded"] .music-player-frame {
+#player1[data-player-state="loaded"] .music-player-audio {
   display: block;
 }

@@ -2727,9 +2727,10 @@ $(document).ready(function () {
 
 ;
 
-/* ===== /js/src/player-lazy.js?v=1 ===== */
-/* Load the NetEase Cloud Music player only after the visitor asks for it.
- * The facade is a normal button, so keyboard users can activate it with Enter or Space. */
+/* ===== /js/src/player-lazy.js?v=2 ===== */
+/* Lazy NetEase Cloud Music player. Nothing is requested until the visitor clicks.
+ * The first click sets the stream URL and calls play() synchronously in that same
+ * user gesture, so playback starts right away with the browser's native controls. */
 (function () {
   'use strict';
 
@@ -2748,47 +2749,69 @@ $(document).ready(function () {
     if (label) label.textContent = text;
   }
 
+  function setBusy(button, busy) {
+    button.disabled = busy;
+    if (busy) button.setAttribute('aria-busy', 'true');
+    else button.removeAttribute('aria-busy');
+  }
+
   function loadPlayer(button) {
     var container = button.parentNode;
     while (container && container.id !== 'player1') container = container.parentNode;
     if (!container || container.getAttribute('data-player-state')) return;
 
-    var frame = container.querySelector('iframe.music-player-frame');
-    var source = frame && frame.getAttribute('data-src');
-    if (!source) return;
+    var audio = container.querySelector('audio.music-player-audio');
+    var source = audio && audio.getAttribute('data-src');
+    if (!audio || !source) return;
+
+    var settled = false;
+    var timer;
+
+    function onPlaying() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      container.setAttribute('data-player-state', 'loaded');
+      setBusy(button, false);
+      button.hidden = true;
+    }
+
+    function onFailure(message) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      audio.removeEventListener('playing', onPlaying, false);
+      try {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      } catch (ignored) {}
+      container.removeAttribute('data-player-state');
+      setBusy(button, false);
+      setLabel(button, message);
+    }
 
     container.setAttribute('data-player-state', 'loading');
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-    setLabel(button, '正在加载播放器…');
+    setBusy(button, true);
+    setLabel(button, '正在加载并准备播放…');
+    timer = setTimeout(function () { onFailure('加载超时，点击重试'); }, 15000);
 
-    var timer = setTimeout(function () {
-      if (container.getAttribute('data-player-state') !== 'loading') return;
-      container.removeAttribute('data-player-state');
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-      setLabel(button, '加载超时，点击重试');
-    }, 12000);
+    audio.addEventListener('playing', onPlaying, false);
+    audio.addEventListener('error', function () { onFailure('加载失败，点击重试'); }, false);
 
-    frame.addEventListener('load', function () {
-      clearTimeout(timer);
-      if (container.getAttribute('data-player-state') !== 'loading') return;
-      container.setAttribute('data-player-state', 'loaded');
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-      button.hidden = true;
-    }, false);
-
-    frame.addEventListener('error', function () {
-      clearTimeout(timer);
-      if (container.getAttribute('data-player-state') !== 'loading') return;
-      container.removeAttribute('data-player-state');
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-      setLabel(button, '加载失败，点击重试');
-    }, false);
-
-    frame.src = source;
+    try {
+      audio.autoplay = true;
+      audio.src = source;
+      audio.load();
+      var playback = audio.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(onPlaying, function (error) {
+          onFailure(error && error.name === 'NotAllowedError' ? '播放未开始，点击重试' : '加载失败，点击重试');
+        });
+      }
+    } catch (error) {
+      onFailure('播放未开始，点击重试');
+    }
   }
 
   document.addEventListener('click', function (event) {
