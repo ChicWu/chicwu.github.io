@@ -56,48 +56,7 @@
 
 
 
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-    
-      
-    
-
-    
-  
-
-  
-    
-      
-    
-
-    
-  
-
-  
-    
-      
-    
-
-    
-  
-
-  
-    
-    
-    <link href="/css/webfonts.css?v=1" rel="stylesheet" type="text/css" />
-  
-
+  <link href="/css/webfonts.css?v=1" rel="stylesheet" type="text/css" />
 
 
 
@@ -105,7 +64,7 @@
 
 <link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
 
-<link href="/css/main.css?v=5.1.3-r5" rel="stylesheet" type="text/css" />
+<link href="/css/main.css?v=5.1.3-r6" rel="stylesheet" type="text/css" />
 
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.3">
@@ -137,21 +96,21 @@
 <meta name="description" content="简单的使用Logger进行日志处理">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Logger 基本用法">
-<meta property="og:url" content="http://yoursite.com/2018/09/04/使用Logger进行日志处理/index.html">
+<meta property="og:url" content="https://chicwu.github.io/2018/09/04/%E4%BD%BF%E7%94%A8Logger%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%A4%84%E7%90%86/index.html">
 <meta property="og:site_name" content="117blog">
 <meta property="og:description" content="简单的使用Logger进行日志处理">
-<meta property="og:locale" content="default">
-<meta property="og:updated_time" content="2018-09-13T01:31:35.517Z">
+<meta property="og:locale">
+<meta property="article:published_time" content="2018-09-04T12:04:54.000Z">
+<meta property="article:modified_time" content="2018-09-13T01:31:35.000Z">
+<meta property="article:author" content="ChicWu">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Logger 基本用法">
-<meta name="twitter:description" content="简单的使用Logger进行日志处理">
 
 
 
 <script type="text/javascript" id="hexo.configurations">
   var NexT = window.NexT || {};
   var CONFIG = {
-    root: '/',
+    root: '',
     scheme: 'Muse',
     version: '5.1.3',
     sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":true,"onmobile":true},
@@ -174,7 +133,7 @@
 
 
 
-  <link rel="canonical" href="http://yoursite.com/2018/09/04/使用Logger进行日志处理/"/>
+  <link rel="canonical" href="https://chicwu.github.io/2018/09/04/使用Logger进行日志处理/"/>
 
 
 
@@ -212,6 +171,8 @@
 
 
 
+
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="117blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" lang="default">
@@ -297,12 +258,12 @@
         </li>
       
         
-        <li class="menu-item menu-item-categorie">
+        <li class="menu-item menu-item-categories">
           <a href="/categories" rel="section">
             
               <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
             
-            categorie
+            Categories
           </a>
         </li>
       
@@ -339,10 +300,10 @@
   
   
   <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2018/09/04/使用Logger进行日志处理/">
+    <link itemprop="mainEntityOfPage" href="https://chicwu.github.io/2018/09/04/%E4%BD%BF%E7%94%A8Logger%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%A4%84%E7%90%86/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="ChicWu">
+      <meta itemprop="name" content="">
       <meta itemprop="description" content="">
       <meta itemprop="image" content="/images/avatar.gif">
     </span>
@@ -398,7 +359,6 @@
 
           
           
-          
 
           
 
@@ -450,12 +410,16 @@
       
 
       
-        <p>　　简单的使用Logger进行日志处理<br><a id="more"></a></p>
-<h1 id="一、创建Logger对象"><a href="#一、创建Logger对象" class="headerlink" title="一、创建Logger对象"></a>一、创建Logger对象</h1><p><code>static Logger getLogger(String name)</code><br>　　为指定子系统查找或创建一个 logger。<br><code>static Logger getLogger(String name, String resourceBundleName)</code><br>　　为指定子系统查找或创建一个 logger。<br>注意：name是Logger的名称，当名称相同时候，同一个名称的Logger只创建一个。</p>
+        <p>　　简单的使用Logger进行日志处理</p>
+<span id="more"></span>
+<h1 id="一、创建Logger对象"><a href="#一、创建Logger对象" class="headerlink" title="一、创建Logger对象"></a>一、创建Logger对象</h1><p><code>static Logger getLogger(String name) </code><br>　　为指定子系统查找或创建一个 logger。<br><code>static Logger getLogger(String name, String resourceBundleName) </code><br>　　为指定子系统查找或创建一个 logger。<br>注意：name是Logger的名称，当名称相同时候，同一个名称的Logger只创建一个。</p>
 <h1 id="二、Logger的级别"><a href="#二、Logger的级别" class="headerlink" title="二、Logger的级别"></a>二、Logger的级别</h1><p>　　比log4j的级别详细，全部定义在java.util.logging.Level里面。各级别按降序排列如下：</p>
 <blockquote>
 <ul>
 <li>SEVERE（最高值）</li>
+</ul>
+</blockquote>
+<ul>
 <li>WARNING</li>
 <li>INFO(默认)</li>
 <li>CONFIG</li>
@@ -463,13 +427,15 @@
 <li>FINER</li>
 <li>FINEST（最低值）</li>
 </ul>
-</blockquote>
 <p>　　此外，还有一个级别 OFF，可用来关闭日志记录，使用级别 ALL 启用所有消息的日志记录。<br>logger默认的级别是INFO，比INFO更低的日志将不显示。</p>
 <h1 id="三、Logger的Handler"><a href="#三、Logger的Handler" class="headerlink" title="三、Logger的Handler"></a>三、Logger的Handler</h1><p>　　创建方法:<br>　　<code>FileHandler fileHandler = new FileHandler(FILE_PATH, true);</code><br>　　<code>FILE_PATH:日志文件的路径，true：是否才用追加的方式写入日志文件</code><br>　　Handler 对象从 Logger 中获取日志信息，并将这些信息导出。例如，它可将这些信息写入控制台或文件中，也可以将这些信息发送到网络日志服务中，或将其转发到操作系统日志中。<br>　　可通过执行 setLevel(Level.OFF) 来禁用 Handler，并可通过执行适当级别的 setLevel 来重新启用。<br>　　Handler 类通常使用 LogManager 属性来设置 Handler 的 Filter、Formatter 和 Level 的默认值</p>
 <h1 id="四、Logger的Formatter"><a href="#四、Logger的Formatter" class="headerlink" title="四、Logger的Formatter"></a>四、Logger的Formatter</h1><p>　　Formatter 为格式化 LogRecords 提供支持。<br>　　一般来说，每个日志记录 Handler 都有关联的 Formatter。Formatter 接受 LogRecord，并将它转换为一个字符串。<br>　　有些 formatter（如 XMLFormatter）需要围绕一组格式化记录来包装头部和尾部字符串。可以使用 getHeader 和 getTail 方法来获得这些字符串。<br>　　LogRecord 对象用于在日志框架和单个日志 Handler 之间传递日志请求。<br>　　<code>LogRecord(Level level, String msg)</code><br>　　Level用给定级别和消息值构造 LogRecord。</p>
-<h1 id="五、简单案例"><a href="#五、简单案例" class="headerlink" title="五、简单案例"></a>五、简单案例</h1><p>　　日志处理类<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">public class MyLog &#123;</span><br><span class="line">    private static Logger logger = Logger.getLogger(MyLog.class.getName());</span><br><span class="line"></span><br><span class="line">    private static String FILE_PATH = &quot;E:\\MyLog\\winfo.log&quot;;</span><br><span class="line">    static &#123;</span><br><span class="line">        try &#123;</span><br><span class="line">            FileHandler fileHandler = new FileHandler(FILE_PATH, true);</span><br><span class="line">            fileHandler.setEncoding(&quot;utf-8&quot;);</span><br><span class="line">            MyLogFormatter sf = new MyLogFormatter();</span><br><span class="line">            fileHandler.setFormatter(sf);</span><br><span class="line">            logger.addHandler(fileHandler);</span><br><span class="line">        &#125; catch (Exception e) &#123;</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void error(Object obj) &#123;</span><br><span class="line">        //严重</span><br><span class="line">        LogRecord lr = new LogRecord(Level.SEVERE, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void warn(Object obj) &#123;</span><br><span class="line">        //警告</span><br><span class="line">        LogRecord lr = new LogRecord(Level.WARNING, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line">    public static void info(Object obj) &#123;</span><br><span class="line">        //信息</span><br><span class="line">        LogRecord lr = new LogRecord(Level.INFO, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
-<p>　　日志信息处理类<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">class OTLLogFormatter extends Formatter &#123;</span><br><span class="line">    SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy/MM/dd HH:mm:ss&quot;);</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public String format(LogRecord record) &#123;</span><br><span class="line">        return &quot;[&quot; + sdf.format(new Date()) + &quot;] [&quot; + record.getLevel() + &quot;] &quot;</span><br><span class="line">                + record.getMessage().replace(&quot;\r&quot;, &quot; &quot;).replace(&quot;\n&quot;, &quot; &quot;) + &quot;\r\n&quot;;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
-<p>　　测试案例<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">public class LogTest &#123;</span><br><span class="line">       @Test</span><br><span class="line">       public void test0()&#123;</span><br><span class="line">           OTLLog.error(&quot;严重信息测试&quot;);</span><br><span class="line">       	OTLLog.warn(&quot;警告信息测试&quot;);</span><br><span class="line">       	OTLLog.info(&quot;信息输出测试&quot;);</span><br><span class="line">       &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h1 id="五、简单案例"><a href="#五、简单案例" class="headerlink" title="五、简单案例"></a>五、简单案例</h1><p>　　日志处理类</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">public class MyLog &#123;</span><br><span class="line">    private static Logger logger = Logger.getLogger(MyLog.class.getName());</span><br><span class="line"></span><br><span class="line">    private static String FILE_PATH = &quot;E:\\MyLog\\winfo.log&quot;;</span><br><span class="line">    static &#123;</span><br><span class="line">        try &#123;</span><br><span class="line">            FileHandler fileHandler = new FileHandler(FILE_PATH, true);</span><br><span class="line">            fileHandler.setEncoding(&quot;utf-8&quot;);</span><br><span class="line">            MyLogFormatter sf = new MyLogFormatter();</span><br><span class="line">            fileHandler.setFormatter(sf);</span><br><span class="line">            logger.addHandler(fileHandler);</span><br><span class="line">        &#125; catch (Exception e) &#123;</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void error(Object obj) &#123;</span><br><span class="line">        //严重</span><br><span class="line">        LogRecord lr = new LogRecord(Level.SEVERE, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void warn(Object obj) &#123;</span><br><span class="line">        //警告</span><br><span class="line">        LogRecord lr = new LogRecord(Level.WARNING, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line">    public static void info(Object obj) &#123;</span><br><span class="line">        //信息</span><br><span class="line">        LogRecord lr = new LogRecord(Level.INFO, obj.toString());</span><br><span class="line">        logger.log(lr);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>　　日志信息处理类</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">class OTLLogFormatter extends Formatter &#123;</span><br><span class="line">    SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy/MM/dd HH:mm:ss&quot;);</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public String format(LogRecord record) &#123;</span><br><span class="line">        return &quot;[&quot; + sdf.format(new Date()) + &quot;] [&quot; + record.getLevel() + &quot;] &quot;</span><br><span class="line">                + record.getMessage().replace(&quot;\r&quot;, &quot; &quot;).replace(&quot;\n&quot;, &quot; &quot;) + &quot;\r\n&quot;;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>　　测试案例</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">public class LogTest &#123;</span><br><span class="line">       @Test</span><br><span class="line">       public void test0()&#123;</span><br><span class="line">           OTLLog.error(&quot;严重信息测试&quot;);</span><br><span class="line">       	OTLLog.warn(&quot;警告信息测试&quot;);</span><br><span class="line">       	OTLLog.info(&quot;信息输出测试&quot;);</span><br><span class="line">       &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
       
     </div>
@@ -509,7 +475,7 @@
         <div class="post-nav">
           <div class="post-nav-next post-nav-item">
             
-              <a href="/2018/08/30/Babel简单Js代码转换/" rel="next" title="Babel简单js代码转换">
+              <a href="/2018/08/30/Babel%E7%AE%80%E5%8D%95Js%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2/" rel="next" title="Babel简单js代码转换">
                 <i class="fa fa-chevron-left"></i> Babel简单js代码转换
               </a>
             
@@ -519,7 +485,7 @@
 
           <div class="post-nav-prev post-nav-item">
             
-              <a href="/2018/09/06/Spring基础/" rel="prev" title="Spring基础">
+              <a href="/2018/09/06/Spring%E5%9F%BA%E7%A1%80/" rel="prev" title="Spring基础">
                 Spring基础 <i class="fa fa-chevron-right"></i>
               </a>
             
@@ -591,9 +557,9 @@
             
               <img class="site-author-image" itemprop="image"
                 src="/images/avatar.gif"
-                alt="ChicWu" />
+                alt="" />
             
-              <p class="site-author-name" itemprop="name">ChicWu</p>
+              <p class="site-author-name" itemprop="name"></p>
               <p class="site-description motion-element" itemprop="description"></p>
           </div>
 
@@ -608,7 +574,7 @@
               
                 <a href="/archives">
               
-                  <span class="site-state-item-count">23</span>
+                  <span class="site-state-item-count">15</span>
                   <span class="site-state-item-name">posts</span>
                 </a>
               </div>
@@ -621,7 +587,7 @@
               
               <div class="site-state-item site-state-tags">
                 <a href="/tags/index.html">
-                  <span class="site-state-item-count">9</span>
+                  <span class="site-state-item-count">6</span>
                   <span class="site-state-item-name">tags</span>
                 </a>
               </div>
@@ -654,15 +620,16 @@
 
           
           
-          
 
           <div id="player1" class="aplayer music-player-facade">
-            <button type="button" class="music-player-button" aria-label="点击播放网易云音乐">
-              <i class="fa fa-music" aria-hidden="true"></i>
-              <span class="music-player-label">点击播放音乐</span>
-            </button>
-            <audio class="music-player-audio" controls preload="none" data-src="https://music.163.com/song/media/outer/url?id=445886994.mp3"></audio>
-          </div>
+  <button type="button" class="music-player-button" aria-label="点击播放网易云音乐">
+    <i class="fa fa-music" aria-hidden="true"></i>
+    <span class="music-player-label">点击播放音乐</span>
+  </button>
+  <!-- Nothing is requested from NetEase until the visitor clicks the button. -->
+  <audio class="music-player-audio" controls preload="none" data-src="https://music.163.com/song/media/outer/url?id=445886994.mp3"></audio>
+</div>
+
         </div>
 		<!--my custom code begin-->
 		</div>
@@ -679,7 +646,7 @@
             
 
             
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#一、创建Logger对象"><span class="nav-number">1.</span> <span class="nav-text">一、创建Logger对象</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#二、Logger的级别"><span class="nav-number">2.</span> <span class="nav-text">二、Logger的级别</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#三、Logger的Handler"><span class="nav-number">3.</span> <span class="nav-text">三、Logger的Handler</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#四、Logger的Formatter"><span class="nav-number">4.</span> <span class="nav-text">四、Logger的Formatter</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#五、简单案例"><span class="nav-number">5.</span> <span class="nav-text">五、简单案例</span></a></li></ol></div>
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%88%9B%E5%BB%BALogger%E5%AF%B9%E8%B1%A1"><span class="nav-number">1.</span> <span class="nav-text">一、创建Logger对象</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81Logger%E7%9A%84%E7%BA%A7%E5%88%AB"><span class="nav-number">2.</span> <span class="nav-text">二、Logger的级别</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81Logger%E7%9A%84Handler"><span class="nav-number">3.</span> <span class="nav-text">三、Logger的Handler</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Logger%E7%9A%84Formatter"><span class="nav-number">4.</span> <span class="nav-text">四、Logger的Formatter</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E7%AE%80%E5%8D%95%E6%A1%88%E4%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">五、简单案例</span></a></li></ol></div>
             
 
           </div>
@@ -699,7 +666,7 @@
 
     <footer id="footer" class="footer">
       <div class="footer-inner">
-        <div class="copyright">&copy; 2016 &mdash; <span itemprop="copyrightYear">2019</span>
+        <div class="copyright">&copy; 2016 &mdash; <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-user"></i>
   </span>
@@ -753,147 +720,18 @@
   </div>
 
   
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-
-  
-  
+  <script type="text/javascript">
+    if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+      window.Promise = null;
+    }
+  </script>
   <script type="text/javascript" src="/js/site.app.bundle.js?v=3"></script>
-  
-
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-
-  
-  
-  
-
-
-  
-
-
-
-
-
-
-  
-  
-
-  
-
-
-
-  
-
-
-
-
-
-
-  
-
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-  
-
-
-
-  
-
-  
 
   
   
   
   <link rel="stylesheet" href="/lib/needsharebutton/needsharebutton.css">
 
-  
   
 
   <script>
@@ -913,20 +751,8 @@
     
   </script>
 
-  
-
-  
-  
 
 
-  
-
-
-  
-
-
-  
-  
 <script>
 (function(){
   // Submit to Baidu only after the page has finished loading.
@@ -946,10 +772,7 @@
 })();
 </script>
 
-<!-- 页面点击小红心 -->
-
-
-
+<!-- 页面点击小红心（已包含在 site.app.bundle.js） -->
 
 </body>
 </html>

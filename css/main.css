@@ -441,6 +441,7 @@ body {
 .container {
   position: relative;
   min-height: 100%;
+  background: linear-gradient(to bottom right, #a0cfe4, #e8c37e);
 }
 .header-inner {
   margin: 0 auto;
@@ -1157,6 +1158,7 @@ pre .javascript .function {
 }
 .header {
   background-image: url("../images/header-bg.jpg");
+  background-size: cover;
   width: 100%;
   height: 280px;
 }
@@ -1947,7 +1949,7 @@ pre .javascript .function {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #39d6d2;
+  background: #ffff2a;
 }
 .links-of-blogroll {
   font-size: 13px;
@@ -2861,16 +2863,14 @@ body {
 .main-inner {
   width: 900px;
 }
-
-/* NetEase Cloud Music: show a light facade first, embed the player only on demand. */
 #player1.music-player-facade {
   width: 100%;
   max-width: 298px;
   margin: 12px auto 0;
   overflow: hidden;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   line-height: normal;
 }
 #player1 .music-player-button {
@@ -2931,8 +2931,6 @@ body {
 #player1[data-player-state="loaded"] .music-player-audio {
   display: block;
 }
-
-/* Persistent navigation keeps the audio element alive while only #content changes. */
 #content {
   transition: opacity 0.15s ease;
 }
