@@ -5,7 +5,12 @@
 - [主页](https://chicwu.github.io/)
 - [归档](https://chicwu.github.io/archive/)
 - [关于我](https://chicwu.github.io/about/)
+- [友链](https://chicwu.github.io/friends/): 这里是我的朋友们，欢迎互相访问交流
+- [留言](https://chicwu.github.io/guestbook/): 欢迎在这里留下你的足迹，分享你的想法和建议
+- [动态](https://chicwu.github.io/dynamic/): 随手记下此刻的想法与日常。
+- [项目](https://chicwu.github.io/projects/): 这里展示我开发过的项目
 - [相册](https://chicwu.github.io/gallery/): 记录生活中的美好瞬间
+- [书签导航](https://chicwu.github.io/booknav/): 收藏一些好用的网站，按分类整理
 
 ## Recent Posts
 - [Jvm垃圾回收器和内存分配回收策略](https://chicwu.github.io/posts/jvm-gc-memory-allocation/): 最近在项目的压测过程中遇到一些性能上的问题，在对内存资源的监控中发现了第一个问题在项目中存在一个内存泄漏每次GC后总会留有一些内存无法回收,然后老大就开始安排我们兵分两路，一路去排查内存泄漏的原因所在，另外一路去通过对JVM参数的调节，将内存泄漏带来的影响调到最小，顺便提升一下项目的性能，我先是被安排到了第一路，然后在机缘巧合下和老大转战到了第二路进行JVM调优（主要是老大在调参，我是和主要是负责打下手划水和学习）。然后便和老大进行了漫长而又有趣的调优之旅。以下就是在调参过程中所学习到的一个小总结。
